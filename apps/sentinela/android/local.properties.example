@@ -1,0 +1,4 @@
+# Copie para local.properties (sem .example) e ajuste os caminhos locais.
+# Este arquivo não entra no controle de versão.
+sdk.dir=/caminho/para/Android/sdk
+flutter.sdk=/caminho/para/flutter
