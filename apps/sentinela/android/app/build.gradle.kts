@@ -14,10 +14,6 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
-    }
-
     defaultConfig {
         // Troque pelo seu domínio antes de publicar na Play Store.
         applicationId = "com.sentinela.app"
@@ -39,4 +35,13 @@ android {
 
 flutter {
     source = "../.."
+}
+
+// kotlinOptions{} dentro de android{} foi depreciado pelo Kotlin Gradle
+// plugin a favor deste bloco de nível de topo (migração documentada desde
+// o Kotlin 1.9.20, não é API nova que eu esteja chutando).
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
 }
