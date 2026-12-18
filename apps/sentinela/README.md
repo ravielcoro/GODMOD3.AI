@@ -33,15 +33,22 @@ pelo seu próprio nome e domínio antes de publicar.
 1. Crie um projeto em https://console.firebase.google.com.
 2. Ative **Authentication → E-mail/senha**.
 3. Ative **Firestore Database** (modo produção) e **Storage**.
-4. Instale a CLI do Firebase e o FlutterFire:
+4. No console, em **Configurações do projeto → Seus apps**, adicione um app
+   Android com o pacote `com.sentinela.app` (ou o que você trocar no
+   `applicationId`). O console mostra 5 valores: `apiKey`, `appId`,
+   `messagingSenderId`, `projectId`, `storageBucket`. Esses valores são
+   públicos de propósito (identificam o app, não dão acesso sozinhos — quem
+   protege de verdade são as regras do Firestore/Storage do passo 5), então
+   dá pra colar eles aqui no chat que eu preencho o `lib/firebase_options.dart`
+   direto, sem precisar instalar a CLI do Firebase em lugar nenhum.
+   Se preferir fazer sozinho, a alternativa oficial é:
    ```
    dart pub global activate flutterfire_cli
    flutterfire configure
    ```
-   Isso gera `lib/firebase_options.dart` de verdade, com as chaves do SEU
-   projeto. O arquivo `lib/firebase_options.dart` deste pacote é um
-   placeholder com valores `UNSET` — o app não conecta em nada até você
-   rodar esse comando.
+   O arquivo `lib/firebase_options.dart` deste pacote está com valores
+   `UNSET` — o app compila, mas trava ao abrir até esses 5 valores virarem
+   reais, de um jeito ou de outro.
 5. Regras do Firestore sugeridas (ajuste depois):
    ```
    rules_version = '2';
@@ -80,7 +87,9 @@ do Actions, sem precisar instalar nada no seu notebook.
 
 - [ ] `flutter pub get` sem erro.
 - [ ] `flutter test` passando (valida as funções puras).
-- [ ] `flutterfire configure` rodado com SEU projeto Firebase.
+- [ ] `firebase_options.dart` preenchido com os 5 valores do SEU projeto
+      Firebase (via chat ou via `flutterfire configure`), sem nenhum `UNSET`
+      sobrando.
 - [ ] Login de teste criado no Firebase Console (Authentication → Users).
 - [ ] Testar no celular: criar ocorrência, conferir se aparece no Firestore
       Console com foto no Storage e coordenadas plausíveis.

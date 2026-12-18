@@ -25,20 +25,6 @@ jobs:
         with:
           channel: 'stable'
 
-      # Necessário: google-services.json real do SEU projeto Firebase,
-      # salvo como secret de repositório (Settings > Secrets > Actions)
-      # chamado GOOGLE_SERVICES_JSON, em base64:
-      #   base64 -w0 android/app/google-services.json
-      - name: Restaurar google-services.json
-        env:
-          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
-        run: |
-          if [ -z "$GOOGLE_SERVICES_JSON" ]; then
-            echo "Falta o secret GOOGLE_SERVICES_JSON — build vai falhar no Firebase init." >&2
-          else
-            echo "$GOOGLE_SERVICES_JSON" | base64 -d > android/app/google-services.json
-          fi
-
       - name: Instalar dependências
         run: flutter pub get
 
