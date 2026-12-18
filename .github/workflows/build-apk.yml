@@ -6,6 +6,9 @@ on:
     paths: [ 'apps/sentinela/**', '.github/workflows/build-apk.yml' ]
   workflow_dispatch: {}
 
+permissions:
+  contents: write
+
 defaults:
   run:
     working-directory: apps/sentinela
@@ -47,3 +50,18 @@ jobs:
         with:
           name: sentinela-apk
           path: apps/sentinela/build/app/outputs/flutter-apk/app-release.apk
+
+      # Publica também como Release, porque o artifact do Actions fica num
+      # domínio de blob storage que nem todo ambiente consegue baixar.
+      # A release usa domínios do próprio GitHub (mais acessíveis).
+      - name: Publicar release com o APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: sentinela-apk-latest
+          name: Sentinela APK (build automático)
+          body: |
+            APK gerado automaticamente pelo workflow a partir do commit
+            ${{ github.sha }}. Firebase ainda com chaves placeholder — veja
+            apps/sentinela/README.md antes de usar de verdade.
+          files: apps/sentinela/build/app/outputs/flutter-apk/app-release.apk
+          make_latest: true
