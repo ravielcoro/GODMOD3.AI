@@ -12,6 +12,8 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+        // flutter_local_notifications exige desugaring da biblioteca core.
+        isCoreLibraryDesugaringEnabled = true
     }
 
     defaultConfig {
@@ -35,6 +37,10 @@ android {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }
 
 // kotlinOptions{} dentro de android{} foi depreciado pelo Kotlin Gradle
